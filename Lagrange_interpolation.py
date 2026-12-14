@@ -55,7 +55,7 @@ class Lg_Int:
         
         #Interpolation Sum[f(s)*Lp(s)]
         Fint=x*0
-        for i in range(-1,N+1):
+        for i in range(N+1):   #one term per GLL node
             Fint=Fint+fi[i]*lp[i]
         #Plot interpolated polynomial
         plt.figure()
@@ -74,10 +74,9 @@ class Lg_Int:
 A1=Lg_Int(f,N,x,xi)   #Assign function, order, domain 
                       #and collocation points to the class
                       
-#for i in range(N):   #Obtain each polynomial
+#for i in range(-1,N): #Obtain each polynomial
 #    A1.lagrangeplt(i)
 
 A1.interpolate()      #Obtain the interpolation plot
 
-
-
+plt.show()
